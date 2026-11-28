@@ -8,20 +8,64 @@
     if children > 250 then restart
     if disk read > 500 kb/s for 10 cycles then alert
     if disk write > 500 kb/s for 10 cycles then alert
-    if failed host www.nur-gecloud.de port 80 protocol http and request "/" then restart
-    if failed host www.nextcloud.thebetterexperience.de port 80 protocol http and request "/" then restart
-    if failed host nextcloud.thebetterexperience.de port 443 protocol https with timeout 15 seconds then restart
-    if failed host nur-gecloud.de port 443 protocol https with timeout 15 seconds then restart
-    if failed host www.nur-gecloud.de port 443 protocol https with timeout 15 seconds then restart
     if 3 restarts within 5 cycles then unmonitor
     depends on apache_bin
     group server
 
-check host nginx with address nur-gecloud.de
+check host nginx-nur-gecloud with address nur-gecloud.de
+    group www
     if failed
         port 443
         protocol https
         request "/status.php"
+        status = 200
+        timeout 5 seconds
+    then unmonitor
+
+check host nginx-www-nur-gecloud with address www.nur-gecloud.de
+    group www
+    if failed
+        port 443
+        protocol https
+        request "/status.php"
+        status = 200
+        timeout 5 seconds
+    then unmonitor
+
+check host nginx-tbx with address nextcloud.thebetterexperience.de
+    group www
+    if failed
+        port 443
+        protocol https
+        request "/status.php"
+        status = 200
+        timeout 5 seconds
+    then unmonitor
+
+check host nginx-www-tbx with address www.nextcloud.thebetterexperience.de
+    group www
+    if failed
+        port 443
+        protocol https
+        request "/status.php"
+        status = 200
+        timeout 5 seconds
+    then unmonitor
+
+check host nginx-open-webui with address ai.nur-gecloud.de
+    group www
+    if failed
+        port 443
+        protocol https
+        status = 200
+        timeout 5 seconds
+    then unmonitor
+
+check host nginx-vaultwarden with address pw.nur-gecloud.de
+    group www
+    if failed
+        port 443
+        protocol https
         status = 200
         timeout 5 seconds
     then unmonitor

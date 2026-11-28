@@ -6,3 +6,5 @@
 !/monitrc
 !/conf.d/
 !/conf.d/**
+!/bin/
+!/bin/**

@@ -17,31 +17,31 @@ check process ssh-agent matching ssh-agent
   stop program = "/usr/bin/systemctl stop ssh-agnet"
   if 5 restarts within 5 cycles then timeout
 
-check program nginx-docker with path "/root/bin/check-docker.sh nginx-web"
+check program nginx-docker with path "/etc/monit/bin/check_docker.sh nginx-web"
   start program = "/usr/bin/docker compose -f /var/opt/apps/nginx-docker/docker-compose.yaml up -d nginx --remove-orphans"
   stop program = "/usr/bin/docker compose -f /var/opt/apps/nginx-docker/docker-compose.yaml down nginx"
   every 2 cycles
   if status != 0 then exec "/usr/bin/docker start nginx-web"
 
-check program vaultwarden-docker with path "/root/bin/check-docker.sh vaultwarden"
+check program vaultwarden-docker with path "/etc/monit/bin/check_docker.sh vaultwarden"
   start program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yml up -d vaultwarden-web --remove-orphans"
   stop program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yml down vaultwarden-web"
   every 2 cycles
   if status != 0 then exec "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yaml up -d vaultwarden-web --remove-orphans"
 
-check program ollama-docker with path "/root/bin/check-docker.sh ollama"
+check program ollama-docker with path "/etc/monit/bin/check_docker.sh ollama"
   start program = "/usr/bin/docker compose -f /var/opt/apps/openwebui-docker/docker-compose.yaml up -d ollama --remove-orphans"
   stop program = "/usr/bin/docker compose -f /var/opt/apps/openwebui-docker/docker-compose.yaml down ollama"
   every 2 cycles
   if status != 0 then exec "/usr/bin/docker compose -f /var/opt/apps/openwebui-docker/docker-compose.yaml up -d ollama --remove-orphans"
 
-check program open-webui-docker with path "/root/bin/check-docker.sh open-webui"
+check program open-webui-docker with path "/etc/monit/bin/check_docker.sh open-webui"
   start program = "/usr/bin/docker compose -f /var/opt/apps/openwebui-docker/docker-compose.yaml up -d open-webui --remove-orphans"
   stop program = "/usr/bin/docker compose -f /var/opt/apps/openwebui-docker/docker-compose.yaml down open-webui"
   every 2 cycles
   if status != 0 then exec "/usr/bin/docker compose -f /var/opt/apps/openwebui-docker/docker-compose.yaml up -d open-webui --remove-orphans"
 
-check program vaultwarden-db-docker with path "/root/bin/check-docker.sh vaultwarden-db"
+check program vaultwarden-db-docker with path "/etc/monit/bin/check_docker.sh vaultwarden-db"
   start program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yaml up -d vaultwarden-db --remove-orphans"
   stop program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yaml down vaultwarden-db"
   every 2 cycles
