@@ -1,0 +1,8 @@
+# Ignore everything
+/*
+
+# ... except these
+!/.gitignore
+!/monitrc
+!/conf.d/
+!/conf.d/**
