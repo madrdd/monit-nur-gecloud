@@ -1,0 +1,30 @@
+check process fail2ban with pidfile /var/run/fail2ban/fail2ban.pid
+  group services
+  start program = "/usr/bin/systemctl start fail2ban.service"
+  stop  program = "/usr/bin/systemctl stop fail2ban.service"
+  if failed unixsocket /var/run/fail2ban/fail2ban.sock then restart
+  if 5 restarts within 5 cycles then timeout
+
+check process coturn matching turnserver
+  group services
+  start program = "/usr/bin/systemctl start coturn"
+  stop program = "/usr/bin/systemctl stop coturn"
+  if 5 restarts within 5 cycles then timeout
+
+check process ssh-agent matching ssh-agent
+  group services
+  start program = "/usr/bin/systemctl start ssh-agent"
+  stop program = "/usr/bin/systemctl stop ssh-agnet"
+  if 5 restarts within 5 cycles then timeout
+
+check program nginx-docker with path "/root/bin/check-docker.sh nginx-web"
+    every 2 cycles
+    if status != 0 then exec "/usr/bin/docker start nginx-web"
+
+check program vaultwarden-docker with path "/root/bin/check-docker.sh vaultwarden"
+  every 2 cycles
+  if status != 0 then exec "/usr/bin/docker start vaultwarden"
+
+check program vaultwarden-db-docker with path "/root/bin/check-docker.sh vaultwarden-db"
+  every 2 cycles
+  if status != 0 then exec "/usr/bin/docker start vaultwarden-db"

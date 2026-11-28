@@ -1,0 +1,5 @@
+check file nextcloud-db.zip with path /data/backup/nextcloud/db/nextcloud-db.zip
+   if timestamp > 75 hour then alert
+
+check file nextcloud-data-backup-log with path /data/backup/nextcloud/data/nextcloud-data/nextcloud/nextcloud.log
+   if timestamp > 75 hour then alert
