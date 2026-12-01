@@ -1,3 +1,4 @@
+# Network
 check host nur-gecloud.de-ports-vw with address nur-gecloud.de
   if failed port 8000 protocol https then alert
 
@@ -5,6 +6,11 @@ check host pw.nur-gecloud.de-ports with address pw.nur-gecloud.de
   if failed port 80 protocol http then alert
   if failed port 443 protocol https status = 200 timeout 5 seconds then alert
 
+# Backup
+check file vaultwarden-backup with path /data/backup/vaultwarden/vaultwarden.zip
+   if timestamp > 75 hour then alert
+
+# Program
 check program vaultwarden-docker with path "/etc/monit/bin/check_docker.sh vaultwarden"
   start program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yml up -d vaultwarden-web --remove-orphans"
   stop program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yml down vaultwarden-web"
