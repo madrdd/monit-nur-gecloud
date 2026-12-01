@@ -54,15 +54,15 @@ check file nextcloud-data-backup-log with path /data/backup/nextcloud/data/nextc
 check host ports-apache with address 127.0.0.1
   if failed port 8080 protocol http then alert
 
-check host ports-nur-gecloud with address nur-gecloud.de
+check host nur-gecloud.de with address nur-gecloud.de
   if failed port 80 protocol http then alert
   if failed port 443 protocol https request "/status.php" status = 200 timeout 5 seconds then alert
 
-check host ports-tbx with address nextcloud.thebetterexperience.de
+check host nextcloud.thebetterexperience.de with address nextcloud.thebetterexperience.de
   if failed port 80 protocol http then alert
   if failed port 443 protocol https request "/status.php" status = 200 timeout 5 seconds then alert
 
-check host nginx-www-nur-gecloud with address www.nur-gecloud.de
+check host www.nur-gecloud.de with address www.nur-gecloud.de
     group www
     if failed
         port 443
@@ -72,7 +72,7 @@ check host nginx-www-nur-gecloud with address www.nur-gecloud.de
         timeout 5 seconds
     then unmonitor
 
-check host nginx-www-tbx with address www.nextcloud.thebetterexperience.de
+check host www.nextcloud.thebetterexperience.de address www.nextcloud.thebetterexperience.de
     group www
     if failed
         port 443

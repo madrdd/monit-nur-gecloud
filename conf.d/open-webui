@@ -12,6 +12,6 @@ check program open-webui-docker with path "/etc/monit/bin/check_docker.sh open-w
   if status != 0 then exec "/usr/bin/docker compose -f /var/opt/apps/openwebui-docker/docker-compose.yaml up -d open-webui --remove-orphans"
 
 # Network
-check host ports-ai-nur-gecloud with address ai.nur-gecloud.de
+check host ai.nur-gecloud.de with address ai.nur-gecloud.de
   if failed port 80 protocol http then alert
   if failed port 443 protocol https status = 200 timeout 5 seconds then alert
