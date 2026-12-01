@@ -1,0 +1,18 @@
+check host nur-gecloud.de-ports-vw with address nur-gecloud.de
+  if failed port 8000 protocol https then alert
+
+check host pw.nur-gecloud.de-ports with address pw.nur-gecloud.de
+  if failed port 80 protocol http then alert
+  if failed port 443 protocol https status = 200 timeout 5 seconds then alert
+
+check program vaultwarden-docker with path "/etc/monit/bin/check_docker.sh vaultwarden"
+  start program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yml up -d vaultwarden-web --remove-orphans"
+  stop program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yml down vaultwarden-web"
+  every 2 cycles
+  if status != 0 then exec "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yaml up -d vaultwarden-web --remove-orphans"
+
+check program vaultwarden-db-docker with path "/etc/monit/bin/check_docker.sh vaultwarden-db"
+  start program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yaml up -d vaultwarden-db --remove-orphans"
+  stop program = "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yaml down vaultwarden-db"
+  every 2 cycles
+  if status != 0 then exec "/usr/bin/docker compose -f /var/opt/apps/vaultwarden-docker/docker-compose.yaml up -d vaultwarden-db --remove-orphans"

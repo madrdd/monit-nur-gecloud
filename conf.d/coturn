@@ -1,0 +1,12 @@
+# Program
+check process coturn matching turnserver
+  group services
+  start program = "/usr/bin/systemctl start coturn"
+  stop program = "/usr/bin/systemctl stop coturn"
+  if 5 restarts within 5 cycles then timeout
+
+# Network
+check host ports-coturn with address 127.0.0.1
+  if failed port 5349 type tcpssl then alert
+  if failed port 5349 type udp then alert
+

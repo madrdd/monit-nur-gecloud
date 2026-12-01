@@ -1,5 +1,83 @@
+# Program
+check file apache_bin with path /usr/sbin/apache2
+  group www
+  if failed checksum then unmonitor
+  if failed permission 755 then unmonitor
+  if failed uid root then unmonitor
+  if failed gid root then unmonitor
+
+check process apache with pidfile /var/run/apache2/apache2.pid
+    group www
+    start program = "/usr/bin/systemctl start apache2.service" with timeout 60 seconds
+    stop program  = "/usr/bin/systemctl stop apache2.service"
+    if cpu > 60% for 2 cycles then alert
+    if cpu > 80% for 5 cycles then restart
+    if totalmem > 16 GB for 5 cycles then restart
+    if children > 250 then restart
+    if disk read > 500 kb/s for 10 cycles then alert
+    if disk write > 500 kb/s for 10 cycles then alert
+    if 3 restarts within 5 cycles then unmonitor
+    depends on apache_bin
+    group server
+
+# Data
+check process mysql with pidfile /var/run/mysqld/mysqld.pid
+  group database
+  start program = "/usr/bin/systemctl start mariadb.service"
+  stop program = "/usr/bin/systemctl stop mariadb.service"
+  if failed host localhost port 3306 protocol mysql with timeout 15 seconds for 3 times within 4 cycles then restart
+  if cpu > 60% for 2 cycles then alert
+  if cpu > 80% for 5 cycles then restart
+  if totalmem > 1200 MB for 5 cycles then restart
+  if loadavg(5min) greater than 10 for 8 cycles then stop
+  if 5 restarts within 5 cycles then timeout
+  depends on mysql_bin
+
+check file mysql_bin with path /usr/sbin/mysqld
+   group database
+
+check file mysql_rc with path /etc/init.d/mariadb
+   group database
+   include /etc/monit/templates/rootbin
+
+check host ports-mysql with address 127.0.0.1
+  if failed port 3306 protocol mysql then alert
+
+# Backup
 check file nextcloud-db.zip with path /data/backup/nextcloud/db/nextcloud-db.zip
    if timestamp > 75 hour then alert
 
 check file nextcloud-data-backup-log with path /data/backup/nextcloud/data/nextcloud-data/nextcloud/nextcloud.log
    if timestamp > 75 hour then alert
+
+# Network
+check host ports-apache with address 127.0.0.1
+  if failed port 8080 protocol http then alert
+
+check host ports-nur-gecloud with address nur-gecloud.de
+  if failed port 80 protocol http then alert
+  if failed port 443 protocol https request "/status.php" status = 200 timeout 5 seconds then alert
+
+check host ports-tbx with address nextcloud.thebetterexperience.de
+  if failed port 80 protocol http then alert
+  if failed port 443 protocol https request "/status.php" status = 200 timeout 5 seconds then alert
+
+check host nginx-www-nur-gecloud with address www.nur-gecloud.de
+    group www
+    if failed
+        port 443
+        protocol https
+        request "/status.php"
+        status = 200
+        timeout 5 seconds
+    then unmonitor
+
+check host nginx-www-tbx with address www.nextcloud.thebetterexperience.de
+    group www
+    if failed
+        port 443
+        protocol https
+        request "/status.php"
+        status = 200
+        timeout 5 seconds
+    then unmonitor

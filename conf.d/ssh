@@ -1,0 +1,22 @@
+# Program
+check process sshd with pidfile /var/run/sshd.pid
+  start program "/usr/bin/systemctl start sshd.service"
+  stop program "/usr/bin/systemctl stop sshd.service"
+  if failed
+    port 22 protocol ssh
+    for 3 times within 5 cycles
+  then restart
+  if 5 restarts within 5 cycles then timeout
+
+check process ssh-agent matching ssh-agent
+  group services
+  start program = "/usr/bin/systemctl start ssh-agent"
+  stop program = "/usr/bin/systemctl stop ssh-agnet"
+  if 5 restarts within 5 cycles then timeout
+
+# Network
+check host ports-ssh with address 127.0.0.1
+  if failed
+    port 22 protocol ssh
+    for 3 times within 5 cycles
+  then alert

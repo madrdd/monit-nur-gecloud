@@ -1,0 +1,2 @@
+check host ports-monit with address nur-gecloud.de
+  if failed port 2812 then alert

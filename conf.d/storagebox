@@ -1,0 +1,3 @@
+check host storagebox with address u270443.your-storagebox.de
+    group network
+    if failed port 23 protocol ssh then alert

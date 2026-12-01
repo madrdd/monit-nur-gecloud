@@ -1,0 +1,5 @@
+check program nginx-docker with path "/etc/monit/bin/check_docker.sh nginx-web"
+  start program = "/usr/bin/docker compose -f /var/opt/apps/nginx-docker/docker-compose.yaml up -d nginx --remove-orphans"
+  stop program = "/usr/bin/docker compose -f /var/opt/apps/nginx-docker/docker-compose.yaml down nginx"
+  every 2 cycles
+  if status != 0 then exec "/usr/bin/docker start nginx-web"
