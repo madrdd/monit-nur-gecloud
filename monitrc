@@ -161,10 +161,16 @@ set alert dreher.markus@posteo.de not on { instance, action }
 ## commands to a running Monit daemon. See the Monit Wiki if you want to
 ## enable SSL for the HTTP interface.
 #
-set httpd port 2812 and
-    use address 0.0.0.0  # only accept connection from localhost (drop if you use M/Monit)
-    allow 0.0.0.0/0        # allow localhost to connect to the server and
-    allow markus:thermos-prepay-lure-washbasin      # require user 'admin' with password 'monit'
+set httpd port 2812
+    use address 0.0.0.0        # oder 172.17.0.1
+    allow 127.0.0.1
+    allow 172.16.0.0/12        # Nginx-Container-Netz
+    allow markus:thermos-prepay-lure-washbasin
+
+#set httpd port 2812 and
+#    use address 0.0.0.0  # only accept connection from localhost (drop if you use M/Monit)
+#    allow 0.0.0.0/0        # allow localhost to connect to the server and
+#    allow markus:thermos-prepay-lure-washbasin      # require user 'admin' with password 'monit'
     #with ssl {            # enable SSL/TLS and set path to server certificate
     #    pemfile: /etc/ssl/certs/monit.pem
     #}

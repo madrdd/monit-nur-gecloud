@@ -1,2 +1,6 @@
-check host ports-monit with address nur-gecloud.de
-  if failed port 2812 then alert
+check host monit-localhost with address 127.0.0.1
+  if failed port 2812 protocol http status = 401 then alert
+
+check host monit.nur-gecloud.de with address monit.nur-gecloud.de
+  if failed port 80 protocol http then alert
+  if failed port 443 protocol https status = 401 timeout 5 seconds then alert
