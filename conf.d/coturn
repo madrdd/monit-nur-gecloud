@@ -1,9 +1,9 @@
 # Program
-check process coturn matching turnserver
-  group services
-  start program = "/usr/bin/systemctl start coturn"
-  stop program = "/usr/bin/systemctl stop coturn"
-  if 5 restarts within 5 cycles then timeout
+check program coturn-docker with path "/etc/monit/bin/check_docker.sh coturn"
+  start program = "/usr/bin/docker compose -f /var/opt/apps/coturn/docker-compose.yml up -d coturn --remove-orphans"
+  stop program = "/usr/bin/docker compose -f /var/opt/apps/coturn/docker-compose.yml down coturn"
+  every 2 cycles
+  if status != 0 then exec "/usr/bin/docker compose -f /var/opt/apps/coturn/docker-compose.yaml up -d coturn --remove-orphans"
 
 # Network
 check host ports-coturn with address nur-gecloud.de
