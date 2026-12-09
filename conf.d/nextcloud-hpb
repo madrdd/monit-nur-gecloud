@@ -1,0 +1,16 @@
+# Program
+check program signaling-docker with path "/etc/monit/bin/check_docker.sh spreedbackend"
+  start program = "/usr/bin/docker compose -f /var/opt/apps/nextcloud-hpb/docker-compose.yml up -d coturn --remove-orphans"
+  stop program = "/usr/bin/docker compose -f /var/opt/apps/nextcloud-hpb/docker-compose.yml down coturn"
+  every 2 cycles
+  if status != 0 then exec "/usr/bin/docker compose -f /var/opt/apps/nextcloud-hpb/docker-compose.yaml up -d coturn --remove-orphans"
+
+check program nats-docker with path "/etc/monit/bin/check_docker.sh nats"
+  start program = "/usr/bin/docker compose -f /var/opt/apps/nextcloud-hpb/docker-compose.yml up -d coturn --remove-orphans"
+  stop program = "/usr/bin/docker compose -f /var/opt/apps/nextcloud-hpb/docker-compose.yml down coturn"
+  every 2 cycles
+  if status != 0 then exec "/usr/bin/docker compose -f /var/opt/apps/nextcloud-hpb/docker-compose.yaml up -d coturn --remove-orphans"
+
+# Network
+check host ports-spreedbackend with address 127.0.0.1
+  if failed port 8080 type tcp then alert
