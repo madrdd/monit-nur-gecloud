@@ -1,6 +1,6 @@
 # Network
 check host nur-gecloud.de-ports-vw with address nur-gecloud.de
-  if failed port 8000 protocol https then alert
+  if failed port 8000 protocol https status = 200 and certificate valid > 5 days timeout 5 seconds then alert
 
 check host pw.nur-gecloud.de-ports with address pw.nur-gecloud.de
   if failed port 80 protocol http then alert
